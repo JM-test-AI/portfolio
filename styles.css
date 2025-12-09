@@ -120,7 +120,7 @@ body {
     align-items: center;
     justify-content: center;
     padding: 120px 20px 80px;
-    background-image: url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2072&q=80');
+    background-image: url('https://images.unsplash.com/photo-1461749280684-dccba630e2f6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -196,6 +196,10 @@ body {
     color: var(--text-dark);
 }
 
+.contact .section-title {
+    color: white;
+}
+
 .projects-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -220,18 +224,38 @@ body {
     width: 100%;
     height: 200px;
     overflow: hidden;
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+}
+
+.project-card:nth-child(1) .project-image {
+    background-image: url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=2072&q=80');
+}
+
+.project-card:nth-child(2) .project-image {
+    background-image: url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+}
+
+.project-card:nth-child(3) .project-image {
+    background-image: url('https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1974&q=80');
+}
+
+.project-image::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.3), rgba(139, 92, 246, 0.3));
 }
 
 .project-placeholder {
     width: 100%;
     height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    font-size: 1.5rem;
-    font-weight: 600;
+    display: none;
 }
 
 .project-info {
@@ -269,7 +293,7 @@ body {
 /* Contact 섹션 */
 .contact {
     padding: 100px 0;
-    background-color: var(--bg-white);
+    background-color: var(--text-dark);
 }
 
 .contact-form {
@@ -288,6 +312,10 @@ body {
     color: var(--text-dark);
 }
 
+.contact .form-group label {
+    color: white;
+}
+
 .form-group input,
 .form-group textarea {
     width: 100%;
@@ -298,6 +326,19 @@ body {
     font-family: inherit;
     transition: all 0.3s ease;
     background-color: var(--bg-white);
+    color: var(--text-dark);
+}
+
+.contact .form-group input,
+.contact .form-group textarea {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
+    color: white;
+}
+
+.contact .form-group input::placeholder,
+.contact .form-group textarea::placeholder {
+    color: rgba(255, 255, 255, 0.6);
 }
 
 .form-group input:focus,
@@ -305,6 +346,13 @@ body {
     outline: none;
     border-color: var(--primary-color);
     box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.contact .form-group input:focus,
+.contact .form-group textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.3);
+    background-color: rgba(255, 255, 255, 0.15);
 }
 
 .submit-button {
